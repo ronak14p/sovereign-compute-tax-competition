@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{fragility}{Corollary to Theorem~\ref{stable}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\title{Sovereign Solvency under Mobile Compute Capital\\[3pt]
+\large Tax Competition, Physical Anchors and the Stability of Minimum Taxes}
+\author{Ronak Patel\\\small Avon Labs}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A jurisdiction can host a large compute tax base and still fail to finance a fixed public obligation. With bilateral relocation and bounded rates, we derive the exact friction at which symmetric Nash receipts fall short. A two-country extension identifies when a small haven earns more per unit of initial base, even when a rate ceiling binds. In a separate destination-coverage game, the clawback needed to induce outsiders to match a tax floor depends on current membership. Exit incentives depend on membership after a departure. A member earns at most one and a defector at least one in normalized receipts. Internal stability is therefore weak: both must earn exactly one, ties must favor staying, and any positive membership cost breaks the tie in favor of exit. The difference produces a region with no observed leakage and a profitable exit. Finite routing capacity can reverse the response of haven rates to enforcement. Finally, a separately taxable physical base delivers an exact lower bound on receipts uniformly over software mobility. These are static revenue results. The paper supplies machine-checked proofs of the principal inequalities and exact rational replications.
+\end{abstract}
+
+\section{The fiscal question}
+Suppose that autonomous inference can be reassigned across borders while cooling systems and power connections remain fixed. A treasury must fund a predetermined expenditure $G$, perhaps a transfer replacing lost labor income. A forecast of total compute spending cannot by itself establish whether this commitment is feasible. The relevant quantities are the base that remains taxable after a rate change and the rates competitors choose in response to their own incentives.
+
+We distinguish three experiments. First, each jurisdiction faces every other jurisdiction through bilateral relocation. Second, two unequal jurisdictions can move their entire initial endowments. Third, a treaty covers a fraction of destination demand and outsiders can serve bounded portions of the coalition market. The third experiment changes the trading network. Its exit calculation would generally be invalid if one silently retained the network of the first.
+
+Matching a floor today and maintaining membership are distinct outcomes. A member retains at most its initial base and earns at most one. A defector can match the floor and earn at least one. Thus a proper coalition is internally stable only in the weak sense that both payoffs equal one and members stay when indifferent. Any positive cost of membership makes exit strictly preferable. An outsider chooses how much of an available tax margin to collect at source. A potential defector also changes the fraction of demand on which a top-up can be imposed. At one parameter vector, all observed rates coincide, yet a member can raise its receipts by a factor of $225/224$ by leaving. A second distinction concerns the response to enforcement. When routing is congested, an outsider can preserve its entire inflow by cutting its rate. Once capacity is slack, its optimal response changes sign.
+
+\section{Prior work and scope of the contribution}
+Zodrow and Mieszkowski (1986) and Wilson (1986) study interjurisdictional competition and the public-finance consequences of mobile capital. Our revenue objective removes household utility, factor-price incidence and endogenous public expenditure. It permits a direct test of budget feasibility but cannot establish public-good underprovision in utility terms. Keen and Konrad (2013) place such choices of objective and strategic environment in a much broader theory of coordination.
+
+Bucovetsky (1991) connects jurisdiction size to equilibrium tax differences. Kanbur and Keen (1993) analyze size asymmetry, cross-border shopping and minimum taxes. The linear interior reaction functions below share the structure of that literature. We make no priority claim for the small-country advantage. We track its exact denominator, the ceiling at which it disappears, and what a vanishing entrant can do under a specified technology.
+
+Devereux et al.\ (2021) consider alternative allocations of taxing rights over international profit. Haufler and Kato (2024) study minimum taxation with incomplete coverage across firms. Here coverage varies across destinations and changes endogenously upon exit. The taxable object is a standardized unit of compute rent. A destination levy enters the routing price. We do not model consolidated accounting income or the legal ordering of international top-up rules.
+
+Korinek and Stiglitz (2019) motivate the distributional question posed by automation. We take the resulting fiscal commitment as given. Patel (2026) studies a dynamic strategic safety agreement with public evidence, capture and continuation incentives. Here an exit changes market access in a static revenue game. No punishment, catastrophe hazard or inference from public signals enters the stability inequality.
+
+\section{A global best response}
+All taxes are specific rates in a common unit. A positive rescaling of receipts leaves choices unchanged. Let $T,A,C>0$ and define
+\[
+ P(x;A,C)=x\max\{0,\min\{C,A-x\}\},\qquad 0\le x\le T.
+\]
+This representation covers full inflow, interior flow and complete loss of the base.
+\begin{lemma}\label{br}
+The unique maximizer, strictly better than every other feasible rate, is
+\[
+ b_T(A,C)=\min\{T,\max\{A-C,A/2\}\}.
+\]
+\end{lemma}
+\begin{proof}
+The capacity segment, if present, has positive slope $C$. The interior quadratic has vertex $A/2$. At a convex combination of two rates $u,v$ its excess over the corresponding average of quadratic payoffs is $w(1-w)(u-v)^2$ for weight $w$. It is strictly concave. If capacity extends beyond the vertex, the quadratic decreases from the capacity boundary. Otherwise the payoff rises to the vertex. Rates at or above $A$ earn zero, whereas the displayed maximizer lies strictly between zero and $A$. Truncation by $T$ thus preserves uniqueness, including at a kink.
+\end{proof}
+The zero tail precludes a general assertion of strict global concavity. A first-order condition on the interior alone would miss both capacity pricing and a binding policy ceiling.
+
+\section{Symmetric competition and fiscal failure}
+There are $N\ge2$ jurisdictions. Each has reference base $B>0$, of which $M=(1-\phi)B>0$ is mobile. Software and hardware have separate tax schedules. For the moment only software is taxed. Write $\clip_w(z)=\max(-w,\min(w,z))$. Each bilateral corridor has capacity $w=M/(N-1)$. For rates $t_i\in[0,T]$, set
+\[
+ m_i=M+\sum_{j\ne i}\clip_w\left(\frac{t_j-t_i}{N\gamma}\right),
+ \qquad R_i=t_i m_i,\qquad \gamma>0.
+\]
+The flow maximizes $(t_j-t_i)f-N\gamma f^2/2$ over signed shipments $|f|\le w$, by completing the square. This is a routing rule with quadratic costs, without onward transshipment. Oddness cancels every pair, so $\sum_i m_i=NM$. Each country can lose at most $M$. Clipping the final country totals independently would generally violate conservation.
+
+Write $p=(N-1)/N$, $d=p/\gamma$ and $b=M/d$. Against common rival rate $r$, a deviation $z$ earns
+\[
+ z[M+\clip_M(d(r-z))]=dP(z;b+r,2b).
+\]
+In particular the own derivative of the allocated base at equality is $-d$.
+\begin{theorem}\label{nash}
+The unique symmetric Nash profile is strict against unilateral deviations and has
+\[
+ t^*=\min(T,M\gamma/p),\qquad R^*=M t^*,\qquad
+ R_{\rm coop}-R^*=M\max(0,T-M\gamma/p).
+\]
+For $0<G<MT$ the exact insolvency test is
+\[
+ R^*<G\quad\Longleftrightarrow\quad
+ \gamma<\gamma_{\rm crit}=\frac{pG}{M^2}.
+\]
+\end{theorem}
+\begin{proof}
+Lemma~\ref{br} requires $r=\min(T,\max(r-b,(b+r)/2))$. Since $r-b<r$, an uncapped fixed point must satisfy $r=b$, and the cap is a fixed point exactly when $T\le b$. At equal rates flows vanish. Since $m_i\ge0$, conservation gives $\sum_i t_i m_i\le T\sum_i m_i=NMT$. Common $T$ attains this bound with $R_{\rm coop}=MT$ per country. Hence the gap is zero when $T\le b$ and $M(T-b)$ otherwise. Comparing the two branches of $R^*$ with $G$ gives the test, with equality solvent.
+\end{proof}
+Both the rate and receipts vanish at least linearly as $\gamma\downarrow0$, with respective bounds $(M/p)\gamma$ and $(M^2/p)\gamma$. For any finite $M>G/T$, even if $M/G$ is arbitrarily large, half the critical friction suffices for failure. This quantifier allows friction to depend on the base. At fixed positive friction a sufficiently large base reaches the cap.
+
+Loss increases strictly when $\gamma/p$ falls from an uncapped equilibrium. Thus increasing $N$ or decreasing $\gamma$ strictly erodes receipts there. On the capped plateau loss remains zero until the boundary is crossed. Scaling corridor cost as $N\gamma f^2/2$ and capacity as $M/(N-1)$ keeps total export capacity at $M$ and bounds aggregate sensitivity at $1/(2\gamma)\le d<1/\gamma$. With $M,T,\gamma$ fixed, per-country receipts thus fall by at most half from $N=2$ to the limit $M\min(T,M\gamma)$ as $N\to\infty$. This bound depends on the normalization. Without the $N$ factor in cost, sensitivity would be $(N-1)/\gamma$ and limiting receipts would be zero. It is a revenue gap, without a welfare ranking.
+
+\section{Unequal endowments and the spoiler bound}
+Let the initial bases be $s_L>s_S>0$. Bilateral inflow to the large country is the projection of $d(y-x)$ onto $[-s_L,s_S]$, where $x,y$ are the large and small rates and $d=1/(2\gamma)$. The other country receives the opposite flow. Use tax units $L=s_L/d$, $S=s_S/d$. Dividing receipts by $d$ gives $P(x;L+y,L+S)$ and $P(y;S+x,L+S)$.
+
+\begin{theorem}\label{asym}
+For every $T>0$ the unique Nash pair is
+\[
+ x=\min\{T,(2L+S)/3\},\qquad y=\min\{T,(S+x)/2\}.
+\]
+The small country strictly undercuts, attracts positive net inflow and earns more revenue per unit of its initial base exactly when $T>S$.
+\end{theorem}
+\begin{proof}
+The large response is $\min(T,\max(y-S,(L+y)/2))$ and the small response interchanges the labels. Neither equilibrium rate exceeds $L$. Otherwise the largest rate exceeds both terms in its own inner maximum, a contradiction. Consequently both capacity terms are weakly below the respective vertices. If $T\le S$, both rates equal $T$ by the clipped vertex equations. If $T>S$, the small vertex is below $T$, and substitution gives $x=\min(T,(2L+S+x)/4)$. This yields the stated solution, which also satisfies both original responses.
+
+For $T>S$ one has $x>S$, $y<x$ and inflow $d(x-y)>0$. When $T\ge(2L+S)/3$, allocated bases are $dx,dy$. The small minus large normalized revenue difference is
+\[
+ \frac{y^2}{S}-\frac{x^2}{L}=\frac{L^3-S^3}{9LS}>0.
+\]
+When $S<T\le(2L+S)/3$, the difference is
+\[
+ \frac{y^2}{S}-\frac{T(L+y-T)}{L}
+ =\frac{(T-S)^2}{4S}+\frac{T(T-S)}{2L}>0.
+\]
+For $T\le S$, equal rates imply zero flow, so each country earns $T$ per unit of initial base.
+\end{proof}
+
+Holding $L,d$ fixed as $S\downarrow0$, the large rate approaches $\min(T,2L/3)$. A strict limiting spoiler effect therefore requires $T>2L/3$. For $T\ge L$ the exact distance above $2L/3$ is $S/3$ throughout, and $x<L\le T$. This limit retains the entrant's ability to host foreign workloads even as its domestic demand vanishes. It is not the outcome of deleting the entrant. With $d=T=1$ and bases $(4/5,1/5)$, rates are $(3/5,2/5)$, net inflow is $1/5$, and normalized receipts are $9/20$ and $4/5$ respectively.
+
+\section{Minimum taxation with destination coverage}
+\subsection{Timing, prices and accounting}
+A bloc of $k$ members commits to a common floor $F>0$, also the highest feasible source rate in this experiment. The other $N-k$ governments choose rates simultaneously. Each country begins with mobile base $M$. Normalize rates by $F$, quantities by $M$, receipts by $FM$, and write $g=\gamma M/F$. The cap assumption isolates downward departures from the common prescription. It excludes strategic increases beyond the floor.
+
+An outsider quotes $r\in[0,1]$. A fraction $k/N$ of destination demand faces a levy $\beta(1-r)$, $0\le\beta\le1$. Routing uses the average delivered price. The remaining discount is $(1-\beta k/N)(1-r)$. Each outsider has its own pool of contestable member business, evenly drawn from all members. It cannot poach from other outsiders. These pools are disjoint, with a common export limit $0<c\le1/(N-1)$ in units of initial base. This bound keeps every possible membership structure feasible, including one remaining member. The size of each pool is fixed as coverage changes.
+
+For $1\le k<N$, define
+\[
+ h_k=\frac{g}{1-\beta k/N},\quad
+ q(r;h_k)=\min\{c,(1-r)/h_k\},\quad V(r;h_k)=r[1+q(r;h_k)].
+\]
+Indeed, maximizing the residual discount times volume less $gq^2/2$ over $[0,c]$ gives this allocation. With heterogeneous choices, each member retains $1-\sum_{\rm out}q_i/k$. Total base is conserved. A levy on covered imports is remitted to a separate settlement account. We evaluate spendable source revenue alone, without crediting those collections to a member's budget. A rule redistributing collections would change the solvency calculation. At matching there are no top-ups.
+
+\begin{theorem}\label{match}
+At $h=h_k$ the unique outsider equilibrium has
+\[
+ r(h)=\min\{1,\max\{1-hc,(1+h)/2\}\},\qquad
+ Q(h)=\min\{c,\max\{0,(1/h-1)/2\}\}.
+\]
+An outsider matches the floor exactly when
+\[
+ \beta\ge\beta_{\rm match}=\frac{N(1-g)}{k}.
+\]
+If $g(1+2c)\ge1$, every increase in $\beta$ starting below matching strictly raises the optimal rate and strictly reduces leakage per outsider $Q(h)$ (the volume members lose to each outsider). If $h\le1/(1+2c)$, the rate instead equals $1-hc$ and leakage per outsider equals $c$.
+\end{theorem}
+\begin{proof}
+The outsider maximizes $P(r;h+1,h+hc)/h$, independently of its peers. Lemma~\ref{br} gives the rate. Substituting on the three branches gives $Q$. Since $hc>0$, matching requires and suffices that $h\ge1$. The denominator of $h_k$ is positive for a proper coalition. Rearranging yields the cutoff. As coverage rises, $h_k$ increases strictly. The two inner arguments cross at $h=1/(1+2c)$. Above that point and below matching the vertex rises and $(1/h-1)/2$ falls strictly. The lower bound on $g$ ensures $h_k$ starts in this region or higher. Below the crossing, the capacity price decreases with $h$.
+\end{proof}
+
+Matching is continuous, with a kink. Once it is optimal, undercutting strictly reduces source revenue. For example, with $c=1/4$, increasing effective friction from $1/2$ to $7/10$ lowers the rate from $7/8$ to $17/20$, crossing the capacity boundary. A universal rising-rate prediction would fail even before matching. Also, $\beta=1$ closes only the covered portion of demand. A cutoff exceeding one is infeasible, while a nonpositive cutoff requires no levy.
+
+\subsection{Exit and budget feasibility}
+Write $O(h)=r(h)(1+Q(h))$ and $I_k=1-(N-k)Q(h_k)/k$. A member may leave unilaterally. The remaining members maintain the floor and all outsiders, including the defector, reoptimize at $h_{k-1}$. Weak internal stability means $I_k\ge O(h_{k-1})$. Indifference suffices. No assumption about outside willingness to join is needed.
+
+\begin{theorem}\label{stable}
+For $2\le k<N$, weak internal stability holds only at the tie $I_k=O(h_{k-1})=1$, with indifference resolved in favor of staying. Any positive membership cost makes exit strictly profitable. With zero cost the exact condition is
+\[
+ g\ge1-\beta(k-1)/N.
+\]
+With $\beta=0$, every proper coalition admits strictly profitable exit for $g<1$, and none does for $g\ge1$. For $\beta>0$ the least weakly stable size is
+\[
+ k_{\min}=\max\{2,\lceil 1+N(1-g)/\beta\rceil\},
+\]
+provided this number is less than $N$. Otherwise no proper coalition is internally stable. For $\beta=0$ and normalized obligation $0<D=G/(FM)<1$, the smallest solvent membership, allowing a singleton or unanimity, is
+\[
+ k_{\rm solv}=\max\left\{1,\left\lceil\frac{NQ(g)}{1-D+Q(g)}\right\rceil\right\}.
+\]
+\end{theorem}
+\begin{proof}
+A defector can always match and earn one. If $h_{k-1}<1$, strict optimality yields more than one, whereas $I_k\le1$. If $h_{k-1}\ge1$, then $h_k\ge h_{k-1}$, so both current and post-exit leakage vanish and both payoffs equal one. Substitution and integer rounding give the stability statements. Without coverage, $Q(g)$ is independent of membership. Multiplying $I_k\ge D$ by $k$ gives $k(1-D+Q(g))\ge NQ(g)$, including $k=N$ where there are no outsiders.
+\end{proof}
+
+\begin{fragility}[Fragility of membership]
+For $2\le k<N$, $I_k\le1\le O(h_{k-1})$. Thus
+\[
+ I_k\ge O(h_{k-1})\quad\Longleftrightarrow\quad I_k=O(h_{k-1})=1.
+\]
+No proper coalition in this range is strictly stable. For every cost $\varepsilon>0$ paid only by members, $I_k-\varepsilon<O(h_{k-1})$.
+\end{fragility}
+\begin{proof}
+Leakage is nonnegative and matching remains feasible after exit. The two bounds force equality whenever a member weakly prefers staying. Subtracting any positive cost from the member payoff gives the strict inequality.
+\end{proof}
+
+For $g<1$ the weak stability cutoff exceeds the matching cutoff by $N(1-g)/[k(k-1)]$. Where both are attainable, a coalition can thus retain its entire base today and still unravel on the first exit. With positive coverage, solvency can be evaluated directly by inserting $Q(h_k)$ in the budget inequality for each candidate size.
+
+\section{An independently taxable physical anchor}
+Assume an immobile share $\phi\in[0,1]$ and a separate hardware rate $u\in[0,U]$. Net taxable activity falls linearly, with $a>0$ and $1/(2a)\le U\le1/a$. Software mobility does not affect this schedule. Hardware receipts are $H(u)=\phi Bu(1-au)$.
+\begin{theorem}\label{physical}
+Maximal physical receipts are $H=\phi B/(4a)$. The combined symmetric equilibrium funds $G>0$ for every $\gamma>0$ exactly when
+\[
+ \phi\ge\phi^*=\frac{4aG}{B}.
+\]
+For $M=(1-\phi)B>0$ and $H<G<H+MT$, failure occurs exactly for $\gamma<p(G-H)/M^2$.
+\end{theorem}
+\begin{proof}
+The gap from the maximum is $\phi Ba(u-1/(2a))^2$. Hence the peak is feasible and unique for $\phi>0$. Independence makes total equilibrium receipts $H+M t^*$. These exceed or equal $H$, and their infimum over positive frictions is $H$ by the linear bound. For $M=0$ receipts are simply $H$. Applying Theorem~\ref{nash} to the residual obligation gives the final test.
+\end{proof}
+The threshold also describes a unilateral guarantee against arbitrary software rates. Above it the physical instrument alone suffices. Below it, a sufficiently mobile symmetric Nash profile is a witness against any guarantee, because no unilateral software deviation improves on the best response there. If $\phi^*>1$, even a fully physical economy cannot meet the target with this schedule. At $B=4$, $a=1$ and $G=1/2$ the cutoff is $1/2$. With $\phi=1/4$, $N=5$, $T=1$ and $\gamma=1/100$ receipts are $1/4+9/80=29/80$.
+
+This necessity concerns the specified instruments. Below the cutoff a uniform guarantee needs some change to the fiscal environment. The model does not establish that a destination treaty is the only possible change. Even full statutory clawback can fail under incomplete coverage.
+
+\section{Quantitative illustrations}
+All entries are exact model values. Table~\ref{mobiletab} varies the number of competitors holding the endowment of each fixed. At $N=5$ and $G=1/2$ the critical friction is $2/5$. In a separate example with $N=5$, $T=1$, $M=1000$, $G=1$ and $\gamma=10^{-7}$, receipts are still only $1/8$.
+\begin{table}[ht]
+\centering
+\caption{Per-country software receipts for $M=T=1$}\label{mobiletab}
+\begin{tabular}{rrrrr}\toprule
+$N$ & $\gamma$ & $t^*$ & $R^*$ & Fiscal loss\\\midrule
+2 & $1/5$ & $2/5$ & $2/5$ & $3/5$\\
+5 & $1/5$ & $1/4$ & $1/4$ & $3/4$\\
+10 & $1/5$ & $2/9$ & $2/9$ & $7/9$\\
+5 & $4/5$ & 1 & 1 & 0\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{coaltab} compares membership with the post-exit optimum. At $D=9/10$, source taxation requires four members for solvency, since $\lceil75/22\rceil=4$, but even four cannot deter exit. With three members a clawback of $1/4$ restores solvency but leaves exit profitable ($64/63>13/14$). At $1/2$ the outsider matches. At $3/4$ the minimum weakly stable size falls to three.
+\begin{table}[ht]
+\centering
+\caption{Coverage and exit for $N=5$, $k=3$, $g=7/10$, $c=1/4$}\label{coaltab}
+\begin{tabular}{rrrrrr}\toprule
+$\beta$ & $h_3$ & $r$ & $Q$ & Member $I_3$ & Exit $O(h_2)$\\\midrule
+0 & $7/10$ & $17/20$ & $3/14$ & $6/7$ & $289/280$\\
+$1/4$ & $14/17$ & $31/34$ & $3/28$ & $13/14$ & $64/63$\\
+$1/2$ & 1 & 1 & 0 & 1 & $225/224$\\
+$3/4$ & $14/11$ & 1 & 0 & 1 & 1\\
+1 & $7/4$ & 1 & 0 & 1 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and interpretation}
+The results are conditional comparative statics. They contain no estimate of the mobility of a trained model, the supply elasticity of power or the share of compute rent that can be measured. The physical instrument could itself become mobile over an investment horizon. Congestion, latency and data-residency requirements could alter the assumed flow rule. A common rate on hardware and software would create a different best response after software leaves.
+
+The bilateral game establishes uniqueness among symmetric profiles. It does not classify asymmetric profiles for general $N$. The destination experiment is a commitment game with one-member exit, fixed contestable pools and equal demand weights. It omits coordinated departures, retaliation, transfers, collection costs and enforcement against misreported destinations. A floor below an unrestricted monopoly optimum would require specifying demand for above-floor offers. The results establish no legal or empirical claim about the operation of any existing tax system.
+
+\section{Formalization and replication}
+The development uses Lean 4.33.1 and Mathlib v4.33.1. All declarations in Table~\ref{mapping} are in namespace \code{ComputeTaxCompetition}. File stems denote files under \code{ComputeTaxCompetition/} with extension \code{.lean}. The root library supplies concrete witnesses. The author’s rational replication program \code{verify\_primary.py} checks the original payoffs at breakpoints, endpoints, quadratic vertices and additional grid points. The referee’s separate \code{verify\_independent.py} reconstructs payoffs from the model primitives. Its witness inventory covers the original 42 library results. The finite checks complement the quantified proofs.
+
+\begin{table}[ht]
+\centering\small
+\caption{Formalization scope by numbered result}\label{mapping}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}\toprule
+Result & File & Declarations\\\midrule
+Lemma~\ref{br} & Core & \code{feasible}, \code{strictBR}, \code{best\_iff}, \code{curvature}\\
+Theorem~\ref{nash} & Mobile & \code{conserve}, \code{balanced}, \code{conservedClips}, \code{deviation}, \code{symmetric}, \code{receipts}, \code{critical}, \code{erosion}, \code{rivals}, \code{linearBound}, \code{vanishing}, \code{arbitrarilyLarge}\\
+Theorem~\ref{asym} & Haven & \code{asymmetric}, \code{capped}, \code{undercut}, \code{advantage}, \code{constrainedPremium}\\
+Theorem~\ref{match} & Treaty & \code{treatyBR}, \code{matchRate}, \code{flowFormula}, \code{noLeak}, \code{capacity}, \code{havenRise}, \code{leakage}, \code{protection}, \code{coverage}, \code{transition}, \code{risingRegion}\\
+Theorem~\ref{stable} & Treaty & \code{stable}, \code{weakStability} (corollary), \code{source}, \code{minimumSize}, \code{enforcement}, \code{solvent}, \code{stableCount}, \code{solventCount}\\
+Theorem~\ref{physical} & Mobile & \code{anchor}, \code{joint}, \code{uniform}, \code{vanishing}\\\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\textit{Steps established in the paper only.}
+Theorem~\ref{nash} uses nonnegative bases to bound joint receipts by $NMT$, attains $MT$ per country and treats the zero gap at the cap. \code{erosion} covers the uncapped case.
+Theorem~\ref{asym} rules out a premium for $T\le S$ because both normalized receipts equal $T$.
+Theorems~\ref{match}--\ref{stable} derive $V=r(1+q)$ from the outsider's enlarged base and $I_k=1-(N-k)Q/k$ from equal sharing of losses. Lean starts with reduced payoffs.
+Theorem~\ref{physical} assumes independent tax instruments, adds receipts as $H+Mt^*$ and argues for the unilateral guarantee in prose.
+\end{minipage}
+\end{table}
+
+Lean proves real-valued best-response equivalences, finite-sum conservation and the cutoff inequalities. \code{curvature} records the quadratic concavity identity in Lemma~\ref{br} independently of the best-response proof. Lean's local \code{p} denotes $d$ in \code{deviation} and $\phi$ in \code{hardware} and \code{anchor}. The symmetric deviation lemma starts from aggregate clipped flow. Combining identical bilateral flows, deriving routing from costs, rescaling payoffs, and interpreting expenditure are paper arguments. The small-entrant limit follows in prose from the exact linear identity and the cap formula. The hardware proof uses a real-line upper bound, with feasibility and the zero-software endpoint handled in prose. The development does not encode an extensive-form treaty institution. Its stability predicate compares the two explicit optimized receipts. Arithmetic examples use \code{mobileExample}, \code{largeExample}, \code{havenExample}, \code{treatyExample}, \code{marginExample}, \code{exitExample}, \code{anchorExample} and \code{thresholdExample} in \code{ComputeTaxCompetition.lean}.
+
+\section*{References}
+\begingroup\small
+\setlength{\parindent}{0em}\setlength{\leftskip}{0em}\setlength{\parskip}{5pt}
+Bucovetsky, S. (1991). Asymmetric tax competition. \emph{Journal of Urban Economics} 30, 167--181.
+
+Devereux, M. P., A. J. Auerbach, M. Keen, P. Oosterhuis, W. Sch\"on and J. Vella (2021). \emph{Taxing Profit in a Global Economy}. Oxford University Press.
+
+Haufler, A. and H. Kato (2024). A global minimum tax for large firms only: Implications for tax competition. RIETI Discussion Paper 24-E-051.
+
+Kanbur, R. and M. Keen (1993). Jeux sans fronti\`eres: Tax competition and tax coordination when countries differ in size. \emph{American Economic Review} 83, 877--892.
+
+Keen, M. and K. A. Konrad (2013). The theory of international tax competition and coordination. \emph{Handbook of Public Economics}, vol. 5, Elsevier. \href{https://doi.org/10.1016/B978-0-444-53759-1.00005-4}{doi:10.1016/B978-0-444-53759-1.00005-4}.
+
+Korinek, A. and J. E. Stiglitz (2019). Artificial intelligence and its implications for income distribution and unemployment. In A. Agrawal, J. Gans and A. Goldfarb (eds.), \emph{The Economics of Artificial Intelligence: An Agenda}. University of Chicago Press.
+
+Patel, R. (2026). Treaty Windows in Recursive Superintelligence Races: Public Monitoring, Irreversible Capture and the Cost of False Alarms. Zenodo. \href{https://doi.org/10.5281/zenodo.25260504}{doi:10.5281/zenodo.25260504}.
+
+Wilson, J. D. (1986). A theory of interregional tax competition. \emph{Journal of Urban Economics} 19, 296--315.
+
+Zodrow, G. R. and P. Mieszkowski (1986). Pigou, Tiebout, property taxation, and the underprovision of local public goods. \emph{Journal of Urban Economics} 19, 356--370.
+\par\endgroup
+\end{document}

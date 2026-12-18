@@ -1,0 +1,10 @@
+{
+  "title": "Sovereign Solvency under Mobile Compute Capital: Tax Competition, Physical Anchors and the Stability of Minimum Taxes",
+  "creators": [{"name": "Patel, Ronak", "affiliation": "Avon Labs"}],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "description": "A static public-finance analysis of mobile autonomous compute. The paper derives a fiscal friction threshold, characterizes small-country undercutting and distinguishes current floor matching from weak internal stability under destination coverage. Membership persists only when staying and exiting both pay one and ties favor staying. Any positive membership cost makes exit strictly preferable. It also gives a physical-base solvency threshold. The included Lean proofs and rational checks accompany the preprint. Original code is MIT licensed.",
+  "keywords": ["tax competition", "compute capital", "fiscal solvency", "minimum taxation", "game theory", "formal verification"],
+  "language": "eng"
+}

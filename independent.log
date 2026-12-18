@@ -1,0 +1,44 @@
+
+== Lemma 1: global best response of P(x;A,C), incl. kinks and caps
+best response verified globally on 743 parameter triples (grid + 400 random)
+
+== Theorem 2: symmetric N-country game from raw corridor flows
+Table 1 recomputed (N, gamma, t*, R*, loss):
+   2 1/5 2/5 2/5 3/5
+   5 1/5 1/4 1/4 3/4
+   10 1/5 2/9 2/9 7/9
+   5 4/5 1 1 0
+
+== Theorem 2 (exploratory): best-response dynamics from asymmetric starts, N=3
+3/3 asymmetric starts converge to the symmetric profile t*=3/20
+
+== Theorem 3: two unequal countries from raw projected flow
+  example d=T=1, bases (4/5,1/5): rates (3/5,2/5), inflow 1/5, normalised receipts 9/20, 4/5
+
+== Theorems 4-5: coverage game from raw cost-minimising export volumes
+Every internally stable configuration found has I_k = O(h_{k-1}) = 1 (stability is always weak): True
+counterexample outside rising region (g=1/2,c=1/4,N=5,k=3): beta 0->1/10 moves rate 7/8 -> 163/188
+Table 2 recomputed (beta, h3, r, Q, I3, O(h2)):
+   0 7/10 17/20 3/14 6/7 289/280
+   1/4 14/17 31/34 3/28 13/14 64/63
+   1/2 1 1 0 1 225/224
+   3/4 14/11 1 0 1 1
+   1 7/4 1 0 1 1
+  225/224 exit premium at beta=1/2 with all observed rates = 1: verified
+
+== Theorem 6: physical anchor and uniform guarantee
+  B=4,a=1,G=1/2: phi* = 1/2; phi=1/4,N=5,T=1,gamma=1/100: receipts 29/80 < 1/2
+
+== Non-vacuity: explicit rational witnesses for every hypothesised Lean theorem
+42 library theorems instantiated with satisfiable hypotheses (conclusions evaluated where computable)
+
+Per-section check counts:
+     1865  Lemma 1: global best response of P(x;A,C), incl. kinks and caps
+     6060  Theorem 2: symmetric N-country game from raw corridor flows
+      363  Theorem 2 (exploratory): best-response dynamics from asymmetric starts, N=3
+     9822  Theorem 3: two unequal countries from raw projected flow
+    75480  Theorems 4-5: coverage game from raw cost-minimising export volumes
+     1750  Theorem 6: physical anchor and uniform guarantee
+       49  Non-vacuity: explicit rational witnesses for every hypothesised Lean theorem
+
+PASS 95389 independent exact checks (individual assertions, not independent proofs)
